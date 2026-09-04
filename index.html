@@ -1,722 +1,1555 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Network - Protect Earth</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="AURELIA — 定义属于你的独特风格">
+    <title>AURELIA — Define Your Own Standard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
-        :root {
-            --primary: #2e7d32;
-            --secondary: #4caf50;
-            --accent: #8bc34a;
-            --light: #e8f5e9;
-            --dark: #1b5e20;
-            --text: #333333;
-            --white: #ffffff;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--light);
-            color: var(--text);
-            line-height: 1.6;
+            background: #f5f2ec;
+            color: #171614;
+            font-family: "Montserrat", "Noto Sans SC", sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
         }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* ================================
+           HEADER
+        ================================ */
 
         header {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
-            padding: 1rem 0;
-            position: sticky;
+            position: fixed;
             top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .nav-container {
+            left: 0;
+            width: 100%;
+            height: 84px;
+            z-index: 1000;
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            transition: all .4s ease;
+        }
+
+        header.scrolled {
+            height: 70px;
+            background: rgba(245, 242, 236, .94);
+            backdrop-filter: blur(14px);
+            box-shadow: 0 1px 20px rgba(0,0,0,.06);
+        }
+
+        .nav {
+            width: min(1380px, calc(100% - 80px));
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
 
         .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 1.8rem;
-            font-weight: 700;
-        }
-
-        .logo i {
-            font-size: 2rem;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-
-        nav ul li {
-            margin-left: 2rem;
-        }
-
-        nav ul li a {
-            color: var(--white);
-            text-decoration: none;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            padding: 0.5rem 0;
+            font-family: "Cormorant Garamond", serif;
+            font-size: 34px;
+            font-weight: 600;
+            letter-spacing: 7px;
             position: relative;
         }
 
-        nav ul li a:hover {
-            color: var(--accent);
+        .logo::after {
+            content: "";
+            position: absolute;
+            width: 22px;
+            height: 1px;
+            background: #a68a58;
+            bottom: -5px;
+            left: 4px;
         }
 
-        nav ul li a::after {
-            content: '';
+        .menu {
+            display: flex;
+            gap: 42px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .menu a {
+            position: relative;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 0;
+        }
+
+        .menu a::after {
+            content: "";
             position: absolute;
             bottom: 0;
             left: 0;
             width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: width 0.3s ease;
+            height: 1px;
+            background: #a68a58;
+            transition: width .3s ease;
         }
 
-        nav ul li a:hover::after {
+        .menu a:hover::after {
             width: 100%;
         }
 
+        .menu-button {
+            display: none;
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-button span {
+            width: 100%;
+            height: 1px;
+            background: #171614;
+        }
+
+        /* ================================
+           HERO
+        ================================ */
+
         .hero {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.4)), url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2073&q=80');
-            background-size: cover;
-            background-position: center;
-            height: 80vh;
+            height: 100vh;
+            min-height: 700px;
+            position: relative;
             display: flex;
             align-items: center;
-            text-align: center;
-            color: var(--white);
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(15,14,12,.68) 0%,
+                    rgba(15,14,12,.38) 42%,
+                    rgba(15,14,12,.08) 100%
+                ),
+                url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2200&q=90")
+                center / cover no-repeat;
+            transform: scale(1.04);
+            animation: heroZoom 12s ease-out forwards;
+        }
+
+        @keyframes heroZoom {
+            from {
+                transform: scale(1.08);
+            }
+            to {
+                transform: scale(1);
+            }
         }
 
         .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            width: min(1380px, calc(100% - 80px));
+            margin: auto;
+            color: #fff;
+            padding-top: 70px;
+        }
+
+        .hero-small {
+            font-size: 11px;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: #d8c39d;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            max-width: 850px;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(64px, 8vw, 122px);
+            font-weight: 400;
+            line-height: .88;
+            letter-spacing: -2px;
+            margin-bottom: 35px;
         }
 
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
+        .hero h1 span {
+            display: block;
+            font-style: italic;
+            color: #d7c19a;
         }
 
-        .btn {
-            display: inline-block;
-            background-color: var(--accent);
-            color: var(--white);
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        .hero-description {
+            max-width: 480px;
+            font-size: 14px;
+            line-height: 2;
+            color: rgba(255,255,255,.8);
+            margin-bottom: 45px;
         }
 
-        .btn:hover {
-            background-color: var(--primary);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+        .button {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            padding: 16px 28px;
+            border: 1px solid rgba(255,255,255,.6);
+            font-size: 10px;
+            letter-spacing: 3px;
+            transition: all .35s ease;
         }
 
-        section {
-            padding: 5rem 0;
+        .button::after {
+            content: "→";
+            font-size: 17px;
+            transition: transform .3s ease;
+        }
+
+        .button:hover {
+            background: #fff;
+            color: #171614;
+        }
+
+        .button:hover::after {
+            transform: translateX(5px);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 9px;
+            letter-spacing: 4px;
+            writing-mode: vertical-rl;
+            opacity: .7;
+        }
+
+        /* ================================
+           COMMON
+        ================================ */
+
+        .section {
+            padding: 140px 0;
+        }
+
+        .container {
+            width: min(1280px, calc(100% - 80px));
+            margin: auto;
+        }
+
+        .section-label {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #a68a58;
+            margin-bottom: 25px;
         }
 
         .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(48px, 5vw, 76px);
+            line-height: .95;
+            font-weight: 500;
         }
 
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
-            position: relative;
-            display: inline-block;
+        .section-title em {
+            font-weight: 400;
         }
 
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 4px;
-            background-color: var(--accent);
-            border-radius: 2px;
+        .line {
+            width: 55px;
+            height: 1px;
+            background: #a68a58;
+            margin: 35px 0;
         }
 
-        .section-title p {
-            color: var(--text);
-            max-width: 700px;
-            margin: 0 auto;
+        /* ================================
+           STORY
+        ================================ */
+
+        .story {
+            background: #f5f2ec;
         }
 
-        .about-content {
+        .story-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3rem;
+            gap: 110px;
             align-items: center;
         }
 
-        .about-img {
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        .story-image {
+            position: relative;
         }
 
-        .about-img img {
-            width: 100%;
-            height: auto;
-            display: block;
-            transition: transform 0.5s ease;
+        .story-image img {
+            height: 700px;
+            object-fit: cover;
         }
 
-        .about-img:hover img {
-            transform: scale(1.05);
+        .story-image::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border: 1px solid #b69b69;
+            right: -30px;
+            bottom: -30px;
+            z-index: -1;
         }
 
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 1.5rem;
-            color: var(--dark);
+        .story-text {
+            max-width: 510px;
         }
 
-        .about-text p {
-            margin-bottom: 1.5rem;
+        .story-text p {
+            font-size: 14px;
+            line-height: 2.1;
+            color: #68645e;
+            margin-bottom: 20px;
         }
 
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
+        .text-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            border-bottom: 1px solid #171614;
+            padding-bottom: 8px;
         }
 
-        .stat-item {
-            text-align: center;
-            padding: 2rem 1rem;
-            background-color: var(--white);
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
+        /* ================================
+           PHILOSOPHY
+        ================================ */
+
+        .philosophy {
+            background: #1b1a17;
+            color: #f4f0e8;
         }
 
-        .stat-item:hover {
-            transform: translateY(-10px);
+        .philosophy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 90px;
         }
 
-        .stat-item i {
-            font-size: 2.5rem;
-            color: var(--primary);
-            margin-bottom: 1rem;
+        .philosophy-header .section-label {
+            color: #c5aa79;
         }
 
-        .stat-item h3 {
-            font-size: 2.5rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
+        .philosophy-intro {
+            max-width: 420px;
+            color: #9f9b93;
+            font-size: 13px;
+            line-height: 2;
         }
 
-        .stat-item p {
-            color: var(--text);
-        }
-
-        .initiatives {
-            background-color: var(--white);
-        }
-
-        .initiatives-grid {
+        .values {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
+            border-top: 1px solid rgba(255,255,255,.16);
         }
 
-        .initiative-card {
-            background-color: var(--light);
-            border-radius: 10px;
+        .value {
+            padding: 55px 40px 30px 0;
+            border-right: 1px solid rgba(255,255,255,.16);
+        }
+
+        .value:not(:first-child) {
+            padding-left: 40px;
+        }
+
+        .value:last-child {
+            border-right: none;
+        }
+
+        .value-number {
+            font-family: "Cormorant Garamond", serif;
+            color: #c5aa79;
+            font-size: 17px;
+            margin-bottom: 40px;
+        }
+
+        .value h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 35px;
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        .value p {
+            color: #9f9b93;
+            font-size: 12px;
+            line-height: 2;
+            max-width: 300px;
+        }
+
+        /* ================================
+           COLLECTION
+        ================================ */
+
+        .collection {
+            background: #ebe7de;
+        }
+
+        .collection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 70px;
+        }
+
+        .collection-header .text-link {
+            margin-bottom: 8px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product {
+            position: relative;
             overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease;
+            background: #ddd8cd;
         }
 
-        .initiative-card:hover {
-            transform: translateY(-10px);
-        }
-
-        .initiative-img {
-            height: 200px;
+        .product-image {
+            height: 600px;
             overflow: hidden;
         }
 
-        .initiative-img img {
-            width: 100%;
+        .product-image img {
             height: 100%;
             object-fit: cover;
-            transition: transform 0.5s ease;
+            transition: transform .8s cubic-bezier(.2,.7,.2,1);
         }
 
-        .initiative-card:hover .initiative-img img {
-            transform: scale(1.1);
+        .product:hover img {
+            transform: scale(1.06);
         }
 
-        .initiative-content {
-            padding: 1.5rem;
+        .product-info {
+            padding: 24px 5px;
         }
 
-        .initiative-content h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            color: var(--dark);
+        .product-info h3 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 27px;
+            font-weight: 500;
+            margin-bottom: 6px;
         }
 
-        .initiative-content p {
-            margin-bottom: 1.5rem;
+        .product-info span {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #777169;
+            text-transform: uppercase;
         }
+
+        /* ================================
+           EDITORIAL
+        ================================ */
+
+        .editorial {
+            background: #f5f2ec;
+        }
+
+        .editorial-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .editorial-image {
+            height: 720px;
+            overflow: hidden;
+        }
+
+        .editorial-image img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .editorial-content {
+            max-width: 470px;
+        }
+
+        .editorial-content h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(50px, 5vw, 72px);
+            font-weight: 400;
+            line-height: .95;
+            margin-bottom: 35px;
+        }
+
+        .editorial-content p {
+            font-size: 13px;
+            color: #68645e;
+            line-height: 2.1;
+            margin-bottom: 20px;
+        }
+
+        /* ================================
+           NUMBERS
+        ================================ */
+
+        .numbers {
+            background: #d8cfc0;
+            padding: 85px 0;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            text-align: center;
+        }
+
+        .number-item {
+            border-right: 1px solid rgba(23,22,20,.2);
+        }
+
+        .number-item:last-child {
+            border: none;
+        }
+
+        .number {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 62px;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .number-caption {
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #6f685e;
+        }
+
+        /* ================================
+           QUOTE
+        ================================ */
+
+        .quote {
+            min-height: 570px;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            background:
+                linear-gradient(rgba(25,23,20,.66), rgba(25,23,20,.66)),
+                url("https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=2200&q=85")
+                center / cover no-repeat;
+            color: #fff;
+        }
+
+        .quote-inner {
+            max-width: 900px;
+            margin: auto;
+            padding: 0 30px;
+        }
+
+        .quote-mark {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 80px;
+            color: #c5aa79;
+            line-height: .5;
+            margin-bottom: 45px;
+        }
+
+        .quote h2 {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(40px, 5vw, 68px);
+            line-height: 1.1;
+            font-weight: 400;
+            font-style: italic;
+        }
+
+        .quote p {
+            margin-top: 35px;
+            font-size: 10px;
+            letter-spacing: 4px;
+            color: #d1cbc1;
+        }
+
+        /* ================================
+           CTA
+        ================================ */
 
         .cta {
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            color: var(--white);
+            padding: 150px 0;
             text-align: center;
-            padding: 5rem 0;
+            background: #f5f2ec;
+        }
+
+        .cta .section-label {
+            margin-bottom: 30px;
         }
 
         .cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(60px, 8vw, 105px);
+            font-weight: 400;
+            line-height: .85;
+            margin-bottom: 45px;
         }
 
-        .cta p {
-            font-size: 1.2rem;
-            margin-bottom: 2rem;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
+        .cta h2 em {
+            color: #a68a58;
         }
 
-        .cta .btn {
-            background-color: var(--white);
-            color: var(--primary);
-        }
-
-        .cta .btn:hover {
-            background-color: var(--accent);
-            color: var(--white);
-        }
-
-        footer {
-            background-color: var(--dark);
-            color: var(--white);
-            padding: 3rem 0 1rem;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .footer-column h3 {
-            font-size: 1.3rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-column h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--accent);
-        }
-
-        .footer-column p {
-            margin-bottom: 1rem;
-        }
-
-        .footer-links {
-            list-style: none;
-        }
-
-        .footer-links li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-links li a {
-            color: var(--light);
-            text-decoration: none;
-            transition: all 0.3s ease;
-        }
-
-        .footer-links li a:hover {
-            color: var(--accent);
-            padding-left: 5px;
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
+        .dark-button {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            color: var(--white);
-            text-decoration: none;
-            transition: all 0.3s ease;
+            gap: 25px;
+            padding: 18px 32px;
+            background: #1b1a17;
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 3px;
+            transition: all .3s ease;
         }
 
-        .social-links a:hover {
-            background-color: var(--accent);
-            transform: translateY(-5px);
+        .dark-button:hover {
+            background: #a68a58;
+            transform: translateY(-3px);
         }
 
-        .copyright {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        /* ================================
+           FOOTER
+        ================================ */
+
+        footer {
+            background: #1b1a17;
+            color: #fff;
+            padding: 80px 0 35px;
         }
 
-        .mobile-menu {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 70px;
+            padding-bottom: 70px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
         }
 
-        @media (max-width: 992px) {
-            .about-content {
-                grid-template-columns: 1fr;
-            }
-            
-            .initiatives-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .footer-content {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
+        .footer-logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 43px;
+            letter-spacing: 7px;
+            margin-bottom: 25px;
         }
 
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 2.5rem;
+        .footer-brand p {
+            color: #8f8b84;
+            max-width: 280px;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .footer-column h4 {
+            font-size: 9px;
+            letter-spacing: 3px;
+            color: #c5aa79;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #9d9991;
+            font-size: 11px;
+            margin-bottom: 14px;
+            transition: color .3s ease;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 30px;
+            color: #68655f;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .socials {
+            display: flex;
+            gap: 20px;
+        }
+
+        .socials a {
+            color: #9d9991;
+            transition: color .3s ease;
+        }
+
+        .socials a:hover {
+            color: #fff;
+        }
+
+        /* ================================
+           ANIMATION
+        ================================ */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================================
+           RESPONSIVE
+        ================================ */
+
+        @media (max-width: 900px) {
+
+            .nav,
+            .hero-content,
+            .container {
+                width: min(100% - 40px, 1280px);
             }
-            
-            .hero p {
-                font-size: 1.1rem;
-            }
-            
-            nav ul {
-                display: none;
-                position: absolute;
-                top: 100%;
+
+            .menu {
+                position: fixed;
+                top: 70px;
                 left: 0;
                 width: 100%;
-                background-color: var(--primary);
+                background: rgba(245,242,236,.98);
                 flex-direction: column;
-                padding: 1rem 0;
-                text-align: center;
-                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 35px;
+                gap: 25px;
+                transform: translateY(-130%);
+                transition: transform .4s ease;
+                box-shadow: 0 15px 30px rgba(0,0,0,.08);
             }
-            
-            nav ul.active {
+
+            .menu.open {
+                transform: translateY(0);
+            }
+
+            .menu-button {
                 display: flex;
             }
-            
-            nav ul li {
-                margin: 0;
-                padding: 0.8rem 0;
+
+            .story-grid,
+            .editorial-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
             }
-            
-            .mobile-menu {
+
+            .story-image img,
+            .editorial-image {
+                height: 600px;
+            }
+
+            .story-image::after {
+                display: none;
+            }
+
+            .philosophy-header,
+            .collection-header {
                 display: block;
             }
-            
-            .initiatives-grid {
-                grid-template-columns: 1fr;
+
+            .philosophy-intro {
+                margin-top: 30px;
             }
-            
-            .footer-content {
+
+            .products {
                 grid-template-columns: 1fr;
+                gap: 45px;
             }
-            
-            .stats {
-                grid-template-columns: 1fr;
+
+            .product-image {
+                height: 650px;
+            }
+
+            .number-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 40px 0;
+            }
+
+            .number-item:nth-child(2) {
+                border: none;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr 1fr;
             }
         }
 
-        /* Animation for stats counter */
-        .counter {
-            transition: all 0.5s ease;
+        @media (max-width: 600px) {
+
+            header {
+                height: 70px;
+            }
+
+            .logo {
+                font-size: 28px;
+                letter-spacing: 5px;
+            }
+
+            .hero {
+                min-height: 650px;
+            }
+
+            .hero h1 {
+                font-size: 58px;
+            }
+
+            .hero-description {
+                font-size: 12px;
+            }
+
+            .section {
+                padding: 90px 0;
+            }
+
+            .story-image img,
+            .editorial-image {
+                height: 480px;
+            }
+
+            .values {
+                grid-template-columns: 1fr;
+            }
+
+            .value,
+            .value:not(:first-child) {
+                padding: 40px 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,.16);
+            }
+
+            .value:last-child {
+                border-bottom: none;
+            }
+
+            .number {
+                font-size: 48px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .quote {
+                min-height: 500px;
+            }
+
+            .cta {
+                padding: 100px 0;
+            }
         }
     </style>
 </head>
+
 <body>
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <div class="logo">
-                <i class="fas fa-seedling"></i>
-                <span>Green Network</span>
-            </div>
-            <nav>
-                <div class="mobile-menu">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#initiatives">Initiatives</a></li>
-                    <li><a href="#get-involved">Get Involved</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-            </nav>
+
+<!-- ================================
+     HEADER
+================================ -->
+
+<header id="header">
+    <nav class="nav">
+
+        <a href="#home" class="logo">AURELIA</a>
+
+        <ul class="menu" id="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">The Brand</a></li>
+            <li><a href="#philosophy">Philosophy</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#editorial">Journal</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="menu-button" id="menuButton">
+            <span></span>
+            <span></span>
+            <span></span>
         </div>
-    </header>
 
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <h1>Protect Our Planet, Preserve Our Future</h1>
-            <p>Join the global movement to create a sustainable world through conservation, education, and community action.</p>
-            <a href="#get-involved" class="btn">Join Our Network</a>
+    </nav>
+</header>
+
+
+<!-- ================================
+     HERO
+================================ -->
+
+<section class="hero" id="home">
+
+    <div class="hero-image"></div>
+
+    <div class="hero-content">
+
+        <div class="hero-small">
+            A New Expression of Elegance
         </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>About Green Network</h2>
-                <p>We are a global community dedicated to environmental protection and sustainable development.</p>
+        <h1>
+            Define
+            <span>Your Own Standard.</span>
+        </h1>
+
+        <p class="hero-description">
+            AURELIA 相信，真正的风格从来不需要追随。
+            我们从材质、比例与细节出发，
+            创造属于当代生活的独特美学。
+        </p>
+
+        <a href="#collection" class="button">
+            Explore Collection
+        </a>
+
+    </div>
+
+    <div class="scroll-down">
+        SCROLL TO DISCOVER
+    </div>
+
+</section>
+
+
+<!-- ================================
+     STORY
+================================ -->
+
+<section class="section story" id="story">
+
+    <div class="container">
+
+        <div class="story-grid">
+
+            <div class="story-image reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=85"
+                    alt="AURELIA brand"
+                >
             </div>
-            <div class="about-content">
-                <div class="about-img">
-                    <img src="https://images.unsplash.com/photo-1507591064344-4c6ce005b128?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Team planting trees">
+
+            <div class="story-text reveal">
+
+                <div class="section-label">
+                    01 — The Brand
                 </div>
-                <div class="about-text">
-                    <h3>Our Mission</h3>
-                    <p>Green Network is committed to creating a sustainable future by protecting natural ecosystems, promoting renewable energy, and empowering communities to take environmental action.</p>
-                    <p>Founded in 2010, we've grown from a small grassroots organization to an international network with over 50,000 members across 120 countries.</p>
-                    <p>Our approach combines scientific research, community engagement, and policy advocacy to address the most pressing environmental challenges of our time.</p>
-                    <a href="#" class="btn">Learn More</a>
-                </div>
+
+                <h2 class="section-title">
+                    Beauty lives<br>
+                    in the <em>details.</em>
+                </h2>
+
+                <div class="line"></div>
+
+                <p>
+                    AURELIA 创立于对美好生活方式的重新思考。
+                    我们相信，一件真正值得拥有的作品，
+                    不应该只是短暂的潮流，而应该经得起时间。
+                </p>
+
+                <p>
+                    从最初的设计概念，到最终呈现在你面前的每一个细节，
+                    我们坚持克制、精准与长期主义。
+                </p>
+
+                <a href="#philosophy" class="text-link">
+                    DISCOVER OUR STORY →
+                </a>
+
             </div>
-            <div class="stats">
-                <div class="stat-item">
-                    <i class="fas fa-tree"></i>
-                    <h3 class="counter" data-target="2500000">0</h3>
-                    <p>Trees Planted</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-users"></i>
-                    <h3 class="counter" data-target="50000">0</h3>
-                    <p>Active Members</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-globe-americas"></i>
-                    <h3 class="counter" data-target="120">0</h3>
-                    <p>Countries Reached</p>
-                </div>
-                <div class="stat-item">
-                    <i class="fas fa-recycle"></i>
-                    <h3 class="counter" data-target="1500">0</h3>
-                    <p>Cleanup Projects</p>
-                </div>
-            </div>
+
         </div>
-    </section>
 
-    <!-- Initiatives Section -->
-    <section class="initiatives" id="initiatives">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Initiatives</h2>
-                <p>Discover the key programs and projects we're implementing to protect our planet.</p>
+    </div>
+
+</section>
+
+
+<!-- ================================
+     PHILOSOPHY
+================================ -->
+
+<section class="section philosophy" id="philosophy">
+
+    <div class="container">
+
+        <div class="philosophy-header reveal">
+
+            <div>
+                <div class="section-label">
+                    02 — Philosophy
+                </div>
+
+                <h2 class="section-title">
+                    Less noise.<br>
+                    <em>More meaning.</em>
+                </h2>
             </div>
-            <div class="initiatives-grid">
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://dialogue.earth/content/uploads/2021/04/lessons-from-the-rush-to-reforest-china-dialogue-2400x1599.jpg" alt="Reforestation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Global Reforestation</h3>
-                        <p>Planting millions of trees worldwide to restore ecosystems, combat climate change, and protect biodiversity.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" alt="Ocean Conservation">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Ocean Conservation</h3>
-                        <p>Protecting marine ecosystems, reducing plastic pollution, and promoting sustainable fishing practices.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-                <div class="initiative-card">
-                    <div class="initiative-img">
-                        <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2072&q=80" alt="Renewable Energy">
-                    </div>
-                    <div class="initiative-content">
-                        <h3>Renewable Energy</h3>
-                        <p>Promoting solar, wind, and other clean energy sources to reduce dependence on fossil fuels.</p>
-                        <a href="#" class="btn">Learn More</a>
-                    </div>
-                </div>
-            </div>
+
+            <p class="philosophy-intro">
+                我们不追逐快速变化的潮流。
+                我们更在意一件作品能否在多年以后，
+                依然让你愿意再次选择它。
+            </p>
+
         </div>
-    </section>
 
-    <!-- CTA Section -->
-    <section class="cta" id="get-involved">
-        <div class="container">
-            <h2>Join Our Global Movement</h2>
-            <p>Together, we can create a sustainable future for generations to come. Every action counts, no matter how small.</p>
-            <a href="#" class="btn">Become a Member</a>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Green Network</h3>
-                    <p>We are dedicated to protecting our planet through collaborative action, education, and sustainable solutions.</p>
-                    <div class="social-links">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-instagram"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#initiatives">Initiatives</a></li>
-                        <li><a href="#get-involved">Get Involved</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Our Programs</h3>
-                    <ul class="footer-links">
-                        <li><a href="#">Reforestation</a></li>
-                        <li><a href="#">Ocean Cleanup</a></li>
-                        <li><a href="#">Wildlife Protection</a></li>
-                        <li><a href="#">Climate Education</a></li>
-                        <li><a href="#">Sustainable Agriculture</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Copper Creek Drive, New York</p>
-                    <p><i class="fas fa-phone"></i> +1 (312) 171-0771</p>
-                    <p><i class="fas fa-envelope"></i> support@greennetwork.org</p>
-                </div>
+        <div class="values">
+
+            <div class="value reveal">
+                <div class="value-number">01</div>
+
+                <h3>Timeless</h3>
+
+                <p>
+                    超越季节与潮流，
+                    以经典比例和克制设计，
+                    创造能够长期陪伴你的作品。
+                </p>
             </div>
-            <div class="copyright">
-                <p>&copy; 2025 Green Network. All rights reserved.</p>
+
+
+            <div class="value reveal">
+                <div class="value-number">02</div>
+
+                <h3>Essential</h3>
+
+                <p>
+                    去除不必要的装饰，
+                    让真正重要的材质、
+                    触感和细节成为主角。
+                </p>
             </div>
+
+
+            <div class="value reveal">
+                <div class="value-number">03</div>
+
+                <h3>Personal</h3>
+
+                <p>
+                    风格从来不是别人定义的答案。
+                    AURELIA 希望每个人都能找到
+                    属于自己的表达方式。
+                </p>
+            </div>
+
         </div>
-    </footer>
 
-    <script>
-        // Mobile Menu Toggle
-        document.querySelector('.mobile-menu').addEventListener('click', function() {
-            document.querySelector('nav ul').classList.toggle('active');
-        });
+    </div>
 
-        // Counter Animation
-        function animateCounters() {
-            const counters = document.querySelectorAll('.counter');
-            const speed = 200; // The lower the slower
-            
-            counters.forEach(counter => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                
-                const inc = target / speed;
-                
-                if(count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(animateCounters, 1);
-                } else {
-                    counter.innerText = target;
-                }
-            });
+</section>
+
+
+<!-- ================================
+     COLLECTION
+================================ -->
+
+<section class="section collection" id="collection">
+
+    <div class="container">
+
+        <div class="collection-header reveal">
+
+            <div>
+                <div class="section-label">
+                    03 — Collection
+                </div>
+
+                <h2 class="section-title">
+                    Selected<br>
+                    <em>Essentials.</em>
+                </h2>
+            </div>
+
+            <a href="#" class="text-link">
+                VIEW ALL COLLECTION →
+            </a>
+
+        </div>
+
+
+        <div class="products">
+
+            <article class="product reveal">
+
+                <div class="product-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1000&q=85"
+                        alt="AURELIA Collection"
+                    >
+                </div>
+
+                <div class="product-info">
+                    <h3>The Signature</h3>
+                    <span>Essential Collection</span>
+                </div>
+
+            </article>
+
+
+            <article class="product reveal">
+
+                <div class="product-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1000&q=85"
+                        alt="AURELIA Collection"
+                    >
+                </div>
+
+                <div class="product-info">
+                    <h3>Modern Muse</h3>
+                    <span>Autumn / Winter 2026</span>
+                </div>
+
+            </article>
+
+
+            <article class="product reveal">
+
+                <div class="product-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85"
+                        alt="AURELIA Collection"
+                    >
+                </div>
+
+                <div class="product-info">
+                    <h3>Quiet Luxury</h3>
+                    <span>Limited Edition</span>
+                </div>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================
+     EDITORIAL
+================================ -->
+
+<section class="section editorial" id="editorial">
+
+    <div class="container">
+
+        <div class="editorial-grid">
+
+            <div class="editorial-image reveal">
+                <img
+                    src="https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1300&q=85"
+                    alt="AURELIA Journal"
+                >
+            </div>
+
+
+            <div class="editorial-content reveal">
+
+                <div class="section-label">
+                    04 — Journal
+                </div>
+
+                <h2>
+                    The art of<br>
+                    <em>living well.</em>
+                </h2>
+
+                <div class="line"></div>
+
+                <p>
+                    真正的奢华并不意味着更多。
+                    它意味着更好的选择、更好的质感，
+                    以及留给自己更多从容的空间。
+                </p>
+
+                <p>
+                    我们记录关于设计、生活方式、
+                    艺术与文化的故事，
+                    探索那些值得被长期珍藏的瞬间。
+                </p>
+
+                <a href="#" class="text-link">
+                    READ THE JOURNAL →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================
+     NUMBERS
+================================ -->
+
+<section class="numbers">
+
+    <div class="container">
+
+        <div class="number-grid">
+
+            <div class="number-item reveal">
+                <div class="number" data-target="12">0</div>
+                <div class="number-caption">Years of Craft</div>
+            </div>
+
+            <div class="number-item reveal">
+                <div class="number" data-target="28">0</div>
+                <div class="number-caption">Cities</div>
+            </div>
+
+            <div class="number-item reveal">
+                <div class="number" data-target="96">0</div>
+                <div class="number-caption">Collections</div>
+            </div>
+
+            <div class="number-item reveal">
+                <div class="number" data-target="150">0</div>
+                <div class="number-caption">Selected Pieces</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================================
+     QUOTE
+================================ -->
+
+<section class="quote">
+
+    <div class="quote-inner reveal">
+
+        <div class="quote-mark">“</div>
+
+        <h2>
+            Elegance is not about being noticed.
+            It is about being remembered.
+        </h2>
+
+        <p>
+            AURELIA — DEFINE YOUR OWN STANDARD
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ================================
+     CTA
+================================ -->
+
+<section class="cta" id="contact">
+
+    <div class="container reveal">
+
+        <div class="section-label">
+            05 — Begin Your Story
+        </div>
+
+        <h2>
+            Make it<br>
+            <em>yours.</em>
+        </h2>
+
+        <a href="mailto:hello@aurelia.com" class="dark-button">
+            GET IN TOUCH →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ================================
+     FOOTER
+================================ -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-top">
+
+            <div class="footer-brand">
+
+                <div class="footer-logo">
+                    AURELIA
+                </div>
+
+                <p>
+                    A contemporary lifestyle brand
+                    built around timeless design,
+                    thoughtful details and personal expression.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="#story">The Brand</a>
+                <a href="#philosophy">Philosophy</a>
+                <a href="#collection">Collection</a>
+                <a href="#editorial">Journal</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Information</h4>
+
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Contact</h4>
+
+                <a href="mailto:hello@aurelia.com">
+                    hello@aurelia.com
+                </a>
+
+                <a href="tel:+810000000000">
+                    +81 00 0000 0000
+                </a>
+
+                <a href="#">
+                    Tokyo · Paris · Milan
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div>
+                © 2026 AURELIA. ALL RIGHTS RESERVED.
+            </div>
+
+            <div class="socials">
+                <a href="#">Instagram</a>
+                <a href="#">Pinterest</a>
+                <a href="#">WeChat</a>
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+
+    /* ================================
+       HEADER SCROLL
+    ================================ */
+
+    const header = document.getElementById("header");
+
+    window.addEventListener("scroll", () => {
+
+        if (window.scrollY > 50) {
+            header.classList.add("scrolled");
+        } else {
+            header.classList.remove("scrolled");
         }
 
-        // Initialize counters when page loads
-        window.addEventListener('load', animateCounters);
+    });
 
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                    
-                    document.querySelector('nav ul').classList.remove('active');
-                }
-            });
+
+    /* ================================
+       MOBILE MENU
+    ================================ */
+
+    const menuButton = document.getElementById("menuButton");
+    const menu = document.getElementById("menu");
+
+    menuButton.addEventListener("click", () => {
+        menu.classList.toggle("open");
+    });
+
+    document.querySelectorAll(".menu a").forEach(link => {
+
+        link.addEventListener("click", () => {
+            menu.classList.remove("open");
         });
-    </script>
-</body>
 
+    });
+
+
+    /* ================================
+       SCROLL REVEAL
+    ================================ */
+
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const revealObserver = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                    revealObserver.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12
+        }
+    );
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+
+    /* ================================
+       COUNTER
+    ================================ */
+
+    const counters = document.querySelectorAll(".number");
+
+    const counterObserver = new IntersectionObserver(
+        entries => {
+
+            entries.forEach(entry => {
+
+                if (!entry.isIntersecting) return;
+
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
+
+                let current = 0;
+                const duration = 1400;
+                const start = performance.now();
+
+                function update(time) {
+
+                    const progress = Math.min(
+                        (time - start) / duration,
+                        1
+                    );
+
+                    const eased =
+                        1 - Math.pow(1 - progress, 3);
+
+                    current = Math.floor(target * eased);
+
+                    counter.textContent = current;
+
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.textContent = target;
+                    }
+                }
+
+                requestAnimationFrame(update);
+
+                counterObserver.unobserve(counter);
+
+            });
+
+        },
+        {
+            threshold: 0.6
+        }
+    );
+
+    counters.forEach(counter => {
+        counterObserver.observe(counter);
+    });
+
+
+    /* ================================
+       ESC KEY CLOSE MENU
+    ================================ */
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape") {
+            menu.classList.remove("open");
+        }
+
+    });
+
+</script>
+
+</body>
 </html>
